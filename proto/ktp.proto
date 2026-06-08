@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package ktp;
+
+option go_package = "./proto";
+
+service KTPService {
+    rpc ScanKTP(KTPRequest) returns (KTPResponse);
+}
+
+message KTPRequest {
+    bytes image = 1;
+}
+
+message KTPResponse {
+    string nik = 1;
+    string nama = 2;
+    string tempat_lahir = 3;
+    string tanggal_lahir = 4;
+    string jenis_kelamin = 5;
+    string alamat = 6;
+    string agama = 7;
+    string pekerjaan = 8;
+    string kewarganegaraan = 9;
+    string raw_text = 10;
+}
